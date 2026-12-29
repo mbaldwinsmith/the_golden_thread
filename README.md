@@ -1,48 +1,21 @@
-# The Golden Thread
+# The Golden Thread · Garden Edition
 
-*A garden of thirteen poems by Mark Baldwin-Smith.*
+[A cycle of thirteen poems by Mark Baldwin-Smith](https://thegoldenthread.garden/), from *The Exile* to *Communion*.
 
-An interactive React site where a scroll-driven golden thread connects thirteen poem nodes across a living canvas. Click any node to read the poem in a full-screen reader panel.
+Follow the flowering path or open the [illustrated contents](https://thegoldenthread.garden/poems/). Each poem has a permanent address, a printable page and links to its neighbours. The last poem invites another turn through the garden.
 
----
+## Reading
 
-## Local development
+- Use the arrow keys to move between poems. Escape returns to the corresponding flower.
+- The garden remembers the most recently opened poem in local storage on this browser. Clearing site data removes that bookmark.
+- The pages work without JavaScript. Enhanced navigation, copying links, the bookmark and the drawing thread use JavaScript. Reduced motion leaves the thread still.
 
-```bash
-npm install
-npm run dev
-```
+## Development
 
-Opens at `http://localhost:5173/`. The dev server hot-reloads on save.
+Use Node 20.19+ or a current Node 22/24 release. Run `npm ci`, then `npm run dev`. Run `npm run build` and `npm run preview` to check the prerendered publication.
 
----
+The original cycle lives in `src/data/poems.js`. The build verifies its digest against df3e9bc, then tests the rendered order, titles, epigraphs, stanza and line breaks, text and canonical URLs. Run `npm test` for the source check alone.
 
-## How it works
+The asset step uses Sharp to prepare medallions and 1200 × 630 social cards from the original illustrations. It stages the domain, images and self-hosted Garamond fonts with their OFL licences in generated `public/`. Manuscript drafts and uploads stay out of `dist/`.
 
-Scroll down through the garden SVG canvas. As each poem node enters the viewport it fades in, and the golden thread draws itself toward it. Click a node to open the reader. Navigate between poems with the ← → buttons or arrow keys; close with Escape.
-
----
-
-## Project structure
-
-```
-src/
-  main.jsx              # React entry point
-  App.jsx               # Compass bar + colophon overlay
-  styles.css            # All visual styles
-  data/poems.js         # Poem text, palette, and canvas positions
-  components/
-    Garden.jsx          # Scroll animation, thread, nodes, reader panel
-    Motif.jsx           # SVG vignette illustrations (one per poem)
-project/
-  images/               # Poem images (served as static assets)
-```
-
----
-
-## Deployment
-
-Pushes to `main` automatically deploy to GitHub Pages via the workflow at [.github/workflows/deploy.yml](.github/workflows/deploy.yml). No manual steps needed after the initial setup:
-
-1. **Settings → Pages → Source: GitHub Actions** (one-time)
-2. Merge to `main` — the rest is automatic
+Only pushes to main automatically deploy through the [Pages workflow](.github/workflows/deploy.yml). Keep the Garden Edition on its review branch until approved.
